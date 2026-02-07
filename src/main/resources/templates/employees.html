@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employees</title>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+
+<h2>Employee List</h2>
+
+<a href="/employees/add">Add Employee</a>
+
+<br><br>
+<form action="/employees/search" method="get">
+
+    ```
+    <input type="text" name="keyword" placeholder="Enter value">
+
+    <select name="type">
+        <option value="name">Name</option>
+        <option value="email">Email</option>
+        <option value="department">Department</option>
+    </select>
+
+    <button type="submit">Search</button>
+    <a href="/employees/view">Reset</a>
+    ```
+
+</form>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="emp : ${employees}">
+        <td th:text="${emp.id}"></td>
+        <td th:text="${emp.name}"></td>
+        <td th:text="${emp.email}"></td>
+        <td th:text="${emp.department}"></td>
+        <td th:text="${emp.salary}"></td>
+
+        <td>
+            <a th:href="@{'/employees/edit/' + ${emp.id}}">Edit</a>
+            |
+            <a th:href="@{'/employees/delete/' + ${emp.id}}">Delete</a>
+        </td>
+    </tr>
+
+</table>
+
+
+</body>
+</html>
